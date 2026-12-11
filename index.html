@@ -197,14 +197,45 @@ body{background:#F3F1E9;color:#202620;font-family:-apple-system,BlinkMacSystemFo
 .btn-green{background:#19462D!important;color:#fff!important}
 .btn-green:hover{background:#267B43!important}
 .view h1.big,.view h1.huge{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:500;color:#19462D}
+/* App-Store-Button, 5 Schritte */
+.as-btn{display:inline-flex;align-items:center;gap:14px;background:#000;color:#fff!important;text-decoration:none;border-radius:18px;padding:12px 28px 12px 18px;min-height:64px;box-shadow:0 16px 32px rgba(0,0,0,.2);transition:transform .1s,box-shadow .2s;align-self:flex-start}
+.as-btn:hover{color:#fff!important;box-shadow:0 20px 40px rgba(0,0,0,.28)}
+.as-btn:active{transform:scale(.97)}
+.as-btn .as-ic{width:40px;height:40px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.as-btn span.as-t{display:flex;flex-direction:column;gap:1px;line-height:1.2}
+.as-btn small{font-size:13px;font-weight:500;color:#d9d9d9}
+.as-btn strong{font-size:21px;font-weight:700;letter-spacing:-.01em}
+.as-btn.on-dark{box-shadow:0 0 0 1.5px rgba(255,255,255,.55)}
+.as-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.as-note{font-size:15px;line-height:1.45;color:#55605A;max-width:260px}
+.as-note.on-dark{color:#CFE0CF}
+.top-nav nav{gap:22px!important}.top-nav .nav-links{gap:26px!important}.top-nav .nav-links a{white-space:nowrap}
+.nav-as{display:inline-flex;align-items:center;gap:8px;background:#000;color:#fff!important;font-weight:600;padding:13px 20px;border-radius:999px;white-space:nowrap;font-size:16px}
+.nav-as:hover{background:#267B43;color:#fff!important}
+.steps5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0;position:relative}
+.steps5 li{background:#fff;border-radius:28px;padding:28px 24px 30px;display:flex;flex-direction:column;gap:16px;box-shadow:0 18px 36px rgba(25,70,45,.08)}
+.steps5 .st-top{display:flex;align-items:center;justify-content:space-between}
+.steps5 .st-nr{width:52px;height:52px;border-radius:999px;background:#19462D;color:#fff;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:26px;display:flex;align-items:center;justify-content:center}
+.steps5 .st-ic{width:48px;height:48px;border-radius:16px;background:#E9F0E7;display:flex;align-items:center;justify-content:center}
+.steps5 li:last-child{background:#19462D;color:#fff}
+.steps5 li:last-child .st-nr{background:#9BF58F;color:#19462D}
+.steps5 li:last-child .st-ic{background:rgba(255,255,255,.12)}
+.steps5 li:last-child p{color:#CFE0CF}
+.steps5 h3{margin:0;font-size:21px;line-height:1.25;font-weight:600}
+.steps5 p{margin:0;font-size:17px;line-height:1.55;color:#3B453C}
+.steps-cta{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 /* Tablet & Handy */
 @media (max-width:1100px){
+  .steps5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps5 li:last-child{grid-column:1/-1}
   :root{--sx:40px;--sy:96px}
   .page [style*="width:1120px"]{width:100%!important}
   .top-nav .nav-links{display:none!important}
 }
 @media (max-width:900px){
   :root{--sx:20px;--sy:72px}
+  .steps5{grid-template-columns:minmax(0,1fr)}
+  .as-note{max-width:none}
   .page [style*="grid-template-columns"]:not(.keep-grid){grid-template-columns:minmax(0,1fr)!important;gap:40px!important}
   .page h1{font-size:40px!important}
   .page h2{font-size:34px!important}
@@ -240,7 +271,7 @@ body{background:#F3F1E9;color:#202620;font-family:-apple-system,BlinkMacSystemFo
   .top-nav{padding:16px var(--sx)!important}
   .top-nav .brand-name{font-size:26px!important}
   .top-nav img{width:44px!important;height:44px!important}
-  .nav-cta{display:none}
+  .nav-cta,.nav-as{display:none}
   .page h1{font-size:34px!important}
   .page h2{font-size:30px!important}
   .se-dev{height:760px}
@@ -264,7 +295,7 @@ body{background:#F3F1E9;color:#202620;font-family:-apple-system,BlinkMacSystemFo
       <a href="#quiz" style="text-decoration:none;color:#202620">Selbst testen</a>
       <a href="#vergleich" style="text-decoration:none;color:#202620">Vergleich</a>
       <a href="#fragen" style="text-decoration:none;color:#202620">Fragen</a>
-      </span><a href="#zugang" class="nav-cta">Exklusiven Zugang anfordern</a>
+      </span><a href="#zugang" class="nav-cta">Exklusiven Zugang anfordern</a><a href="https://apps.apple.com/de/app/schutzengel/idAPPSTORE_ID_PLATZHALTER" class="nav-as" data-track="appstore_nav" data-lead="1" target="_blank" rel="noopener">Im App Store</a>
     </nav>
   </header>
   <div style="flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;padding:24px var(--sx) 72px;align-items:center">
@@ -275,13 +306,14 @@ body{background:#F3F1E9;color:#202620;font-family:-apple-system,BlinkMacSystemFo
       <div id="zugang" style="display:flex;flex-direction:column;gap:12px;margin-top:4px;max-width:580px">
       <form class="se-form" id="hero" data-done="hero-done" novalidate>
         <label class="lbl" for="hero-mail">Deine E-Mail-Adresse</label>
-        <div class="field"><input id="hero-mail" name="EMAIL" type="email" inputmode="email" autocomplete="email" placeholder="name@beispiel.de" required><button type="submit">SchutzEngel kennenlernen</button></div>
+        <div class="field"><input id="hero-mail" name="EMAIL" type="email" inputmode="email" autocomplete="email" placeholder="name@beispiel.de" required><button type="submit">Exklusiven Zugang anfordern</button></div>
         <p class="err err-mail" hidden>Bitte prüfe deine E-Mail-Adresse.</p>
         <p class="err err-net" hidden>Das hat gerade nicht geklappt. Bitte versuch es gleich noch einmal.</p>
         <p class="consent">Mit dem Klick willigst du ein, dass wir dir E-Mails zu SchutzEngel schicken. Bestätigung per E-Mail (Double-Opt-in), Abmelden jederzeit. <a href="/datenschutz">Datenschutzerklärung</a></p>
       </form>
-      <div class="se-done" id="hero-done" role="status" tabindex="-1" hidden><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#267B43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M5 12l5 5 9-10"/></svg><div><strong>Fast geschafft!</strong><p>Bitte bestätige kurz den Link in deinem Postfach. Du hast ein iPhone? Dann kannst du <a href="#iphone">sofort starten</a>.</p></div></div>
-      <div class="hero-form-meta" style="display:flex;align-items:center;justify-content:space-between;gap:16px"><span style="display:inline-flex;align-items:center;gap:10px;background:#19462D;color:#FFFFFF;border-radius:999px;padding:9px 16px 9px 12px;font-size:15px;line-height:1.35;font-weight:500"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9BF58F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2 20 3M17 6l3 3M14 9l2 2"></path></svg><span><strong style="font-weight: 700">Exklusiv für Website:&nbsp;</strong>Wir schicken dir per E-Mail deinen persönlichen Zugang für 15 Tage.</span></span><a href="#so-funktionierts" style="text-decoration:none;color:#19462D;font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;white-space:nowrap">So funktioniert es <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#19462D" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
+      <div class="se-done" id="hero-done" role="status" tabindex="-1" hidden><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#267B43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M5 12l5 5 9-10"/></svg><div><strong>Fast geschafft!</strong><p>Bitte bestätige kurz den Link in deinem Postfach. Du hast ein iPhone? Dann <a href="https://apps.apple.com/de/app/schutzengel/idAPPSTORE_ID_PLATZHALTER" data-track="appstore_done_hero" data-lead="1" target="_blank" rel="noopener">lade SchutzEngel direkt im App Store</a>.</p></div></div>
+      <div class="as-row" style="margin-top:6px"><a class="as-btn" href="https://apps.apple.com/de/app/schutzengel/idAPPSTORE_ID_PLATZHALTER" data-track="appstore_hero" data-lead="1" target="_blank" rel="noopener" aria-label="SchutzEngel für iPhone im App Store laden"><span class="as-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><span class="as-t"><small>Jetzt für iPhone</small><strong>Im App Store laden</strong></span></a><span class="as-note"><strong style="color:#19462D">Android?</strong> Trag oben deine E-Mail ein und fordere deinen exklusiven Zugang an.</span></div>
+      <div class="hero-form-meta" style="display:flex;align-items:center;justify-content:space-between;gap:16px"><span style="display:inline-flex;align-items:center;gap:10px;background:#19462D;color:#FFFFFF;border-radius:22px;padding:10px 18px 10px 14px;font-size:15px;line-height:1.35;font-weight:500"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9BF58F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2 20 3M17 6l3 3M14 9l2 2"></path></svg><span><strong style="font-weight: 700">Exklusiv für Website:&nbsp;</strong>Exklusiven Zugang für Android anfordern. Wir schicken dir per E-Mail deinen persönlichen Zugang für 15 Tage.</span></span><a href="#so-funktionierts" style="text-decoration:none;color:#19462D;font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;white-space:nowrap">So funktioniert es <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#19462D" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
     </div>
       <div class="hero-trust" style="display:flex;gap:32px;padding-top:28px;margin-top:8px;border-top:1px solid #D8D6CB">
         <div style="display:flex;align-items:center;gap:10px;font-size:16px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#267B43" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Nur 5 Minuten täglich</div>
@@ -298,6 +330,16 @@ body{background:#F3F1E9;color:#202620;font-family:-apple-system,BlinkMacSystemFo
     </div>
   </div>
 </div>
+
+  <section id="so-funktionierts" style="background:#E9F0E7;padding:calc(var(--sy) * .7) var(--sx);display:flex;flex-direction:column;gap:48px">
+    <div style="display:flex;flex-direction:column;gap:18px;max-width:760px">
+      <span style="font-size:14px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#267B43">So funktioniert SchutzEngel</span>
+      <h2 class="se-serif" style="margin:0;font-size:48px;line-height:1.1;font-weight:500;color:#19462D;letter-spacing:-0.02em">In fünf einfachen Schritten gemeinsam sicherer werden.</h2>
+    </div>
+    <ol class="steps5" aria-label="Die fünf Schritte"><li><div class="st-top"><span class="st-nr" aria-hidden="true">1</span><span class="st-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#267B43" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 8v5M9.5 11l2.5 2.5 2.5-2.5"/></svg></span></div><h3>Du installierst dir die SchutzEngel-App</h3><p>Lade die App im App Store auf dein iPhone. Android folgt, den exklusiven Zugang kannst du schon anfordern.</p></li><li><div class="st-top"><span class="st-nr" aria-hidden="true">2</span><span class="st-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#267B43" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c0-3 2.5-5 5-5s5 2 5 5M11 19c0-3 2.5-5 5-5s5 2 5 5"/></svg></span></div><h3>Du installierst dieselbe App bei deinen Angehörigen</h3><p>Auf dem Handy der Menschen, die du schützen möchtest, kommt die gleiche App drauf.</p></li><li><div class="st-top"><span class="st-nr" aria-hidden="true">3</span><span class="st-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#267B43" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/><path d="M16.5 4.5l1.5 1.5 3-3"/></svg></span></div><h3>Du führst die Anmeldung durch</h3><p>Ganz simpel, ohne komplizierte Einrichtung. In wenigen Minuten ist alles startklar.</p></li><li><div class="st-top"><span class="st-nr" aria-hidden="true">4</span><span class="st-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#267B43" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><rect x="8" y="8" width="3" height="3"/><rect x="13" y="8" width="3" height="3"/><rect x="8" y="13" width="3" height="3"/><path d="M13 13h3v3"/></svg></span></div><h3>Du scannst den QR-Code oder gibst den 9-stelligen Code ein</h3><p>Bei deinen Angehörigen scannst du den QR-Code oder tippst den 9-stelligen Code ein. So verbindet ihr eure Handys.</p></li><li><div class="st-top"><span class="st-nr" aria-hidden="true">5</span><span class="st-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9BF58F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.4-7.5-10A4.5 4.5 0 0 1 12 7.6a4.5 4.5 0 0 1 7.5 2.9c0 5.6-7.5 10-7.5 10z"/></svg></span></div><h3>Deine Liebsten lernen, sich gegen Betrug zu schützen</h3><p>Sie trainieren im Alltag, und du siehst live auf deinem Handy, wie es läuft.</p></li></ol>
+    <div class="steps-cta"><a class="as-btn" href="https://apps.apple.com/de/app/schutzengel/idAPPSTORE_ID_PLATZHALTER" data-track="appstore_steps" data-lead="1" target="_blank" rel="noopener" aria-label="SchutzEngel für iPhone im App Store laden"><span class="as-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><span class="as-t"><small>Jetzt für iPhone</small><strong>Im App Store laden</strong></span></a><a href="#zugang" data-track="android_steps" style="font-size:17px;font-weight:600;color:#19462D">Android: Exklusiven Zugang anfordern &rarr;</a></div>
+  </section>
+
 
   <section style="background:#FFFFFF;padding:var(--sy) var(--sx);display:flex;flex-direction:column;gap:56px">
     <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:64px">
@@ -417,27 +459,27 @@ body{background:#F3F1E9;color:#202620;font-family:-apple-system,BlinkMacSystemFo
   </section>
 
 
-  <section id="so-funktionierts" style="background:#E9F0E7;padding:var(--sy) var(--sx);display:flex;flex-direction:column;gap:64px">
+  <section id="app-einblick" style="background:#F3F1E9;padding:var(--sy) var(--sx);display:flex;flex-direction:column;gap:64px">
     <div style="display:flex;flex-direction:column;gap:18px;max-width:760px">
-      <span style="font-size:14px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#267B43">So funktioniert SchutzEngel</span>
-      <h2 class="se-serif" style="margin:0;font-size:52px;line-height:1.1;font-weight:500;color:#19462D;letter-spacing:-0.02em">In drei einfachen Schritten gemeinsam sicherer werden.</h2>
+      <span style="font-size:14px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#267B43">Ein Blick in die App</span>
+      <h2 class="se-serif" style="margin:0;font-size:52px;line-height:1.1;font-weight:500;color:#19462D;letter-spacing:-0.02em">Das erwartet deine Eltern in der App.</h2>
     </div>
     <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:40px">
       <div style="display:flex;flex-direction:column;gap:24px;align-items:flex-start">
         <div class="se-phone"><img src="assets/redesign/hero-kueche.webp" alt="Tochter und Mutter richten SchutzEngel gemeinsam am Küchentisch auf dem Smartphone ein" style="width:100%;height:100%;object-fit:cover;object-position:74% center;border-radius:32px;display:block"></div>
-        <span class="se-serif" style="font-size:20px;color:#267B43">Schritt 1</span>
+        <span class="se-serif" style="font-size:20px;color:#267B43">Start</span>
         <h3 style="margin:0;font-size:26px;font-weight:600">Gemeinsam starten</h3>
         <p style="margin:0;font-size:18px;line-height:1.6;color:#3B453C">Ihr richtet die App zusammen ein und verbindet das Telefon deiner Eltern mit deinem.</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:24px;align-items:flex-start">
         <div class="se-phone"><img loading="lazy" src="assets/redesign/app-ueben.webp" alt="Übungsbereich der App mit Telefon-Scams und SMS-Phishing" style="width:100%;height:100%;object-fit:cover;object-position:top;border-radius:32px;display:block"></div>
-        <span class="se-serif" style="font-size:20px;color:#267B43">Schritt 2</span>
+        <span class="se-serif" style="font-size:20px;color:#267B43">Training</span>
         <h3 style="margin:0;font-size:26px;font-weight:600">Situationen trainieren</h3>
         <p style="margin:0;font-size:18px;line-height:1.6;color:#3B453C">Deine Eltern üben typische Betrugsmaschen und lernen Warnsignale kennen – Runde für Runde.</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:24px;align-items:flex-start">
         <div class="se-phone"><img loading="lazy" src="assets/redesign/app-start.webp" alt="Startseite der App mit Ernstfall-Knopf, Garten, Anrufen und Nummer prüfen" style="width:100%;height:100%;object-fit:cover;object-position:top;border-radius:32px;display:block"></div>
-        <span class="se-serif" style="font-size:20px;color:#267B43">Schritt 3</span>
+        <span class="se-serif" style="font-size:20px;color:#267B43">Ernstfall</span>
         <h3 style="margin:0;font-size:26px;font-weight:600">Sicherer reagieren</h3>
         <p style="margin:0;font-size:18px;line-height:1.6;color:#3B453C">Sie schätzen verdächtige Situationen besser ein – und haben Nummer prüfen und den Ernstfall-Knopf immer zur Hand.</p>
       </div>
@@ -530,11 +572,12 @@ body{background:#F3F1E9;color:#202620;font-family:-apple-system,BlinkMacSystemFo
         <p class="err err-net" hidden>Das hat gerade nicht geklappt. Bitte versuch es gleich noch einmal.</p>
         <p class="consent">Mit dem Klick willigst du ein, dass wir dir E-Mails zu SchutzEngel schicken. Bestätigung per E-Mail (Double-Opt-in), Abmelden jederzeit. <a href="/datenschutz">Datenschutzerklärung</a></p>
       </form>
-      <div class="se-done" id="cta-done" role="status" tabindex="-1" hidden><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#267B43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M5 12l5 5 9-10"/></svg><div><strong>Fast geschafft!</strong><p>Bitte bestätige kurz den Link in deinem Postfach. Du hast ein iPhone? Dann kannst du <a href="#iphone">sofort starten</a>.</p></div></div>
+      <div class="se-done" id="cta-done" role="status" tabindex="-1" hidden><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#267B43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M5 12l5 5 9-10"/></svg><div><strong>Fast geschafft!</strong><p>Bitte bestätige kurz den Link in deinem Postfach. Du hast ein iPhone? Dann <a href="https://apps.apple.com/de/app/schutzengel/idAPPSTORE_ID_PLATZHALTER" data-track="appstore_done_cta" data-lead="1" target="_blank" rel="noopener">lade SchutzEngel direkt im App Store</a>.</p></div></div>
+        <div class="as-row"><a class="as-btn on-dark" href="https://apps.apple.com/de/app/schutzengel/idAPPSTORE_ID_PLATZHALTER" data-track="appstore_cta" data-lead="1" target="_blank" rel="noopener" aria-label="SchutzEngel für iPhone im App Store laden"><span class="as-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><span class="as-t"><small>Jetzt für iPhone</small><strong>Im App Store laden</strong></span></a><span class="as-note on-dark"><strong style="color:#fff">Android?</strong> Fordere oben deinen exklusiven Zugang an.</span></div>
         <div style="display:flex;flex-direction:column;gap:14px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.16)">
           <span style="font-size:16px;line-height:1.55;color:#FFFFFF"><strong>Dein persönlicher Zugangscode:</strong> 15 Tage SchutzEngel in Ruhe kennenlernen.</span>
-          <div class="cta-lines" style="display:flex;gap:28px;font-size:15px;line-height:1.5;color:#CFE0CF"><span><a href="#iphone" style="color:#FFFFFF;font-weight:700">iPhone</a> · Installation über Apples TestFlight, hier geht es zur Anleitung.</span>
-            <span><a href="#android" style="color:#FFFFFF;font-weight:700">Android</a> · In Vorbereitung. Wir benachrichtigen dich, sobald es so weit ist.</span>
+          <div class="cta-lines" style="display:flex;gap:28px;font-size:15px;line-height:1.5;color:#CFE0CF"><span><strong style="color:#FFFFFF">iPhone</strong> · Direkt im App Store laden und loslegen.</span>
+            <span><strong style="color:#FFFFFF">Android</strong> · Exklusiven Zugang anfordern: E-Mail eintragen, wir schicken dir deinen persönlichen Zugang.</span>
           </div>
         </div>
       </div>
@@ -765,7 +808,7 @@ body{background:#F3F1E9;color:#202620;font-family:-apple-system,BlinkMacSystemFo
     var body = new URLSearchParams();
     body.set('EMAIL', v); body.set('email_address_check', ''); body.set('locale', 'de'); body.set('html_type', 'simple');
     fetch(BREVO, { method: 'POST', mode: 'no-cors', body: body })
-      .then(function () { form.hidden = true; document.getElementById('notify-done').hidden = false; })
+      .then(function () { form.hidden = true; document.getElementById('notify-done').hidden = false; if (window.seTrack) seTrack('android_waitlist'); })
       .catch(function () { document.getElementById('net-err').hidden = false; })
       .then(function () { sending = false; btn.disabled = false; });
   });
@@ -802,7 +845,7 @@ body{background:#F3F1E9;color:#202620;font-family:-apple-system,BlinkMacSystemFo
       var body = new URLSearchParams();
       body.set('EMAIL', v); body.set('email_address_check', ''); body.set('locale', 'de'); body.set('html_type', 'simple');
       fetch(BREVO, { method: 'POST', mode: 'no-cors', body: body })
-        .then(function () { form.hidden = true; done.hidden = false; done.focus(); if (window.fbq) fbq('track', 'Lead'); })
+        .then(function () { form.hidden = true; done.hidden = false; done.focus(); if (window.fbq) fbq('track', 'Lead'); if (window.seTrack) seTrack('email_lead_' + form.id); })
         .catch(function () { net.hidden = false; })
         .then(function () { sending = false; btn.disabled = false; });
     });
@@ -976,10 +1019,10 @@ body{background:#F3F1E9;color:#202620;font-family:-apple-system,BlinkMacSystemFo
 <details class="cc-more">
 <summary>Mehr Informationen</summary>
 <div>
-<p><strong>Was passiert?</strong> Mit „Alle akzeptieren“ laden wir das Meta-Pixel der Meta Platforms Ireland Limited. Es zeigt uns, welche unserer Anzeigen auf Facebook und Instagram zu Installationen führen.</p>
-<p><strong>Welche Daten?</strong> Meta kann zum Beispiel Ihre IP-Adresse, Browser- und Geräteinformationen, die besuchte Seite und Ihre Klicks auf der Seite erhalten, etwa auf den Download-Knopf. Sind Sie bei Facebook oder Instagram angemeldet, kann Meta die Daten Ihrem Konto zuordnen. Daten können in die USA übermittelt werden.</p>
-<p><strong>Ihre Wahl:</strong> Ohne Zustimmung wird nichts von Meta geladen. Sie können Ihre Entscheidung jederzeit über „Cookie-Einstellungen“ unten auf der Seite ändern.</p>
-<p><a href="/datenschutz#s9">Datenschutzerklärung, Abschnitt Meta-Pixel</a></p>
+<p><strong>Was passiert?</strong> Mit „Alle akzeptieren“ laden wir das Meta-Pixel der Meta Platforms Ireland Limited. Es zeigt uns, welche unserer Anzeigen auf Facebook und Instagram zu Installationen führen. Außerdem laden wir Microsoft Clarity. Das zeigt uns, wo auf der Seite geklickt wird und wie weit gescrollt wird (Klick- und Scroll-Karten), damit wir die Seite verständlicher machen können.</p>
+<p><strong>Welche Daten?</strong> Clarity erfasst Klicks, Mausbewegungen und Scrolltiefe, Texte in Formularfeldern werden dabei maskiert. Meta kann zum Beispiel Ihre IP-Adresse, Browser- und Geräteinformationen, die besuchte Seite und Ihre Klicks auf der Seite erhalten, etwa auf den Download-Knopf. Sind Sie bei Facebook oder Instagram angemeldet, kann Meta die Daten Ihrem Konto zuordnen. Daten können in die USA übermittelt werden.</p>
+<p><strong>Ihre Wahl:</strong> Ohne Zustimmung wird weder etwas von Meta noch von Microsoft geladen. Sie können Ihre Entscheidung jederzeit über „Cookie-Einstellungen“ unten auf der Seite ändern.</p>
+<p><a href="/datenschutz#s9">Datenschutzerklärung, Abschnitt Meta-Pixel</a> · <a href="/datenschutz#s9a">Abschnitt Besucherstatistik (Clarity)</a></p>
 </div>
 </details>
 </div>
@@ -988,6 +1031,8 @@ body{background:#F3F1E9;color:#202620;font-family:-apple-system,BlinkMacSystemFo
 <script>
 (function () {
   var PIXEL_ID = '1159235726528655', KEY = 'se_consent', loaded = false;
+  /* Microsoft Clarity (Heatmap + Klick-Karten). Projekt-ID aus clarity.microsoft.com eintragen, solange sie leer ist, passiert nichts. */
+  var CLARITY_ID = '';
   var banner = document.getElementById('cc');
   function getC() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function setC(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
@@ -998,12 +1043,24 @@ body{background:#F3F1E9;color:#202620;font-family:-apple-system,BlinkMacSystemFo
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', PIXEL_ID);
     fbq('track', 'PageView');
+    loadClarity();
   }
+
+  function loadClarity() {
+    if (!CLARITY_ID || window.clarity) return;
+    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,'clarity','script',CLARITY_ID);
+    try { window.clarity('consentv2', { ad_Storage: 'granted', analytics_Storage: 'granted' }); } catch (e) {}
+  }
+
+  /* Eigene Ereignisse (landen in Clarity unter Filter > Smart Events/Custom Tags). Nur mit Zustimmung aktiv. */
+  window.seTrack = function (name) {
+    try { if (window.clarity) window.clarity('event', name); } catch (e) {}
+  };
 
   function clearMetaCookies() {
     var host = location.hostname, parts = host.split('.');
     var domains = ['', host, '.' + host, '.' + parts.slice(-2).join('.')];
-    ['_fbp', '_fbc'].forEach(function (n) {
+    ['_fbp', '_fbc', '_clck', '_clsk', 'CLID', 'ANONCHK', 'MR', 'SM', 'MUID'].forEach(function (n) {
       domains.forEach(function (d) {
         document.cookie = n + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '');
       });
@@ -1025,10 +1082,14 @@ body{background:#F3F1E9;color:#202620;font-family:-apple-system,BlinkMacSystemFo
     document.getElementById('cc-title').focus();
   });
 
-  /* Lead = Klick auf den TestFlight-Link (nur mit Zustimmung) */
+  /* Lead = Klick auf App-Store- oder TestFlight-Link (nur mit Zustimmung) + Klick-Ereignisse für die Heatmap-Auswertung */
   document.addEventListener('click', function (e) {
-    var a = e.target.closest ? e.target.closest('a[href^="https://testflight.apple.com/join/"]') : null;
-    if (a && loaded && window.fbq) fbq('track', 'Lead');
+    var t = e.target.closest ? e.target : null;
+    if (!t || !loaded) return;
+    var a = t.closest('a[href^="https://testflight.apple.com/join/"], a[data-lead]');
+    if (a && window.fbq) fbq('track', 'Lead');
+    var k = t.closest('[data-track]');
+    if (k) window.seTrack(k.getAttribute('data-track'));
   });
 
   var c = getC();
