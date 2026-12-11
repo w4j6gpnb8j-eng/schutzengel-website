@@ -224,6 +224,14 @@ body{background:#F3F1E9;color:#202620;font-family:-apple-system,BlinkMacSystemFo
 .steps5 h3{margin:0;font-size:21px;line-height:1.25;font-weight:600}
 .steps5 p{margin:0;font-size:17px;line-height:1.55;color:#3B453C}
 .steps-cta{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+/* Squishy-Knöpfe: beim Drücken zusammendrücken, beim Loslassen weich zurückfedern */
+.as-btn,.nav-as,.nav-cta,.se-form button,.btn-green,.btn-outline,.se-tab,.se-primary,.se-opt,.cc-btns button,.seg button,.pbtn,.steps-cta>a:not(.as-btn){
+  transition:transform .45s cubic-bezier(.34,1.7,.5,1),box-shadow .25s,background-color .2s,color .2s;
+  transform-origin:center 60%;will-change:transform;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.as-btn:active,.nav-as:active,.nav-cta:active,.se-form button:active:not(:disabled),.btn-green:active,.btn-outline:active,.se-tab:active,.se-primary:active,.se-opt:active:not(:disabled),.cc-btns button:active,.seg button:active,.pbtn:active{
+  transform:scale(.93,.86);transition:transform .09s ease-out}
+.as-btn.squish-go,.nav-as.squish-go,.nav-cta.squish-go,.se-form button.squish-go,.btn-green.squish-go,.cc-btns button.squish-go{animation:squishBack .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes squishBack{0%{transform:scale(.93,.86)}35%{transform:scale(1.05,.96)}65%{transform:scale(.98,1.03)}100%{transform:scale(1)}}
 /* Tablet & Handy */
 @media (max-width:1100px){
   .steps5{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1081,6 +1089,15 @@ body{background:#F3F1E9;color:#202620;font-family:-apple-system,BlinkMacSystemFo
     banner.hidden = false;
     document.getElementById('cc-title').focus();
   });
+
+  /* Squishy: kurzes Wackeln nach dem Loslassen + leichtes Vibrieren (wo das Handy es kann) */
+  document.addEventListener('pointerup', function (e) {
+    var b = e.target.closest ? e.target.closest('.as-btn,.nav-as,.nav-cta,.se-form button,.btn-green,.cc-btns button') : null;
+    if (!b) return;
+    b.classList.remove('squish-go'); void b.offsetWidth; b.classList.add('squish-go');
+    try { if (navigator.vibrate) navigator.vibrate(8); } catch (x) {}
+  });
+  document.addEventListener('animationend', function (e) { if (e.target.classList) e.target.classList.remove('squish-go'); });
 
   /* Lead = Klick auf App-Store- oder TestFlight-Link (nur mit Zustimmung) + Klick-Ereignisse für die Heatmap-Auswertung */
   document.addEventListener('click', function (e) {
